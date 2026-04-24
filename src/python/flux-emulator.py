@@ -1533,7 +1533,13 @@ def main():
 
     # Take the system resource configuration and put it in the KVS 
     # insert_resource_data(flux_handle, args.num_ranks, args.cores_per_rank, gpus_per_rank=args.gpus_per_rank)
-    insert_resource_data(flux_handle, args.num_ranks, args.cores_per_rank, gpus_per_rank=args.gpus_per_rank, scheduling_path="/home/j/Desktop/flux/flux-sched/t/data/resource/jgfs/tiny.json")
+    #insert_resource_data(flux_handle, args.num_ranks, args.cores_per_rank, gpus_per_rank=args.gpus_per_rank, scheduling_path="/nix/store/dixffyfkclsy8pdpmssamml35rzra3fg-source/t/data/resource/jgfs/tiny.json")
+    scheduling_path = os.path.join(
+    os.environ.get("FLUX_SCHED_TEST_DIR", "/nix/store/dixffyfkclsy8pdpmssamml35rzra3fg-source/t"),"data/resource/jgfs/tiny.json")
+
+    insert_resource_data(flux_handle, args.num_ranks, args.cores_per_rank,
+                     gpus_per_rank=args.gpus_per_rank,
+                     scheduling_path=scheduling_path)
 
     
     # insert_resource_R_from_json(flux_handle, rjson_path="/home/j/Desktop/flux/sc25_poster/flux-fiction/src/python/tuolumne.json")
